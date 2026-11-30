@@ -87,8 +87,7 @@ def separar_datos():
     falsificaciones = indexar_firmas(CARPETA_FORG, "forgeries")
 
     escritores = sorted(set(originales.keys()) & set(falsificaciones.keys()))
-    #escritores = [e for e in escritores if e != 41] #Arbitrariamente se excluye, en el artículo tmb se quitó este mismo pero no se xq
-    escritores = [e for e in escritores if e <=10]
+    escritores = [e for e in escritores]
 
     escritores = list(escritores)
 

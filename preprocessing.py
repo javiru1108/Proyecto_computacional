@@ -4,7 +4,8 @@ from PIL import Image
 import numpy as np
 from pathlib import Path
 
-
+#Para evitar la influencia del fondo vamos a convertir en cero todos los pixeles por debajo de un umbral
+UMBRAL_FONDO = 0.10
 
 #Parte 1: Interpolacion bilineal para redimensionar
 
@@ -41,7 +42,12 @@ def invertir_imagen(imagen):
     imagen_invertida = 1.0 - imagen
     return imagen_invertida
     
-    
+#NUEVO
+def eliminar_fondo(imagen, umbral=UMBRAL_FONDO):
+    imagen = imagen.clone()
+    imagen[imagen < umbral] = 0.0
+    return imagen
+
     #Parte 3: Normalizar las imagenes
 #Como la imagen se normaliza a partir de la desviacion estándar, esta debe de medirse de primero
 #Dentro de esta fucnción ya se deberian de aplicar las otras dos, para que la desviacion sea respecto 
@@ -60,6 +66,9 @@ def calcular_desviacion_estandar(rutas_imagenes):
         # Invertir las intensidades
         imagen = invertir_imagen(imagen)
 
+        #Eliminamos el fondo
+        imagen = eliminar_fondo(imagen)
+        
         # Acumular las estadísticas
         suma_pixeles += imagen.sum().item()
         suma_cuadrados += (imagen ** 2).sum().item()
@@ -90,8 +99,10 @@ def preprocesar_imagen(ruta_imagen, desviacion_estandar):
     # Paso 1: redimensionar
     imagen = redimensionar_imagen(ruta_imagen)
 
-    # Paso 2: invertir
+    # Paso 2: invertir y eliminar fondo
     imagen = invertir_imagen(imagen)
+    imagen = eliminar_fondo(imagen)
+    
 
     # Paso 3: normalizar
     imagen = normalizar_imagen(imagen, desviacion_estandar)

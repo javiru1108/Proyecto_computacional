@@ -38,7 +38,7 @@ def datasets(parejas_train, parejas_val):
     return train_dataset, val_dataset
 
 def dataloader(train_dataset, val_dataset):
-    BATCH_SIZE = 8 #la idea es hacerlo con 32, pero para probar intento con uno mas peque
+    BATCH_SIZE = 32 #la idea es hacerlo con 32, pero para probar intento con uno mas peque
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=0)
     val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
 
