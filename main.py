@@ -38,7 +38,7 @@ def main():
     #ahora toca inicializar red siamesa y optimizador
 
     model = SiameseNetwork().to(device)
-    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001, alpha=0.9, eps=1e-7)
+    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.0001, alpha=0.9, eps=1e-7)
 
 
     # ciclo para entrenamiento y validación
